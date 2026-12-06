@@ -4,7 +4,7 @@
 # Render Workflows are not used (Blueprints cannot define them).
 services:
   - type: web
-    name: ultrapals
+    name: ultrapals-jira
     runtime: node
     plan: standard
     region: singapore # next to the Neon database (ap-southeast-1)
@@ -15,7 +15,7 @@ services:
     healthCheckPath: /api/capabilities
     # automations are saved to .data/automations.json; only this folder survives a redeploy
     disk:
-      name: ultrapals-data
+      name: ultrapals-jira-data
       mountPath: /opt/render/project/src/.data
       sizeGB: 1
     envVars:
@@ -79,3 +79,8 @@ services:
         sync: false
       - key: AUTOMATIONS_TOKEN
         generateValue: true
+      # Jira remote agent (docs/ATLASSIAN.md): on once ATLASSIAN_APP_ID holds the id `forge register` wrote into atlassian/manifest.yml
+      - key: CAP_ATLASSIAN
+        value: "1"
+      - key: ATLASSIAN_APP_ID
+        sync: false
