@@ -2,8 +2,8 @@
 # all logic lives in lib/atlassian/** and app/api/atlassian/*. Setup: atlassian/README.md. How it works: docs/ATLASSIAN.md.
 # Patterned on Atlassian's own starter, atlassian-labs/explore-forge-remote-agent (apps/forge/manifest.yml).
 app:
-  # `forge register` replaces this with the real id. Put the same id in ATLASSIAN_APP_ID on the server.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  # written by `forge register`; the server's ATLASSIAN_APP_ID must be the same id
+  id: ari:cloud:ecosystem::app/03b3004d-6820-4e61-bbd4-38ee1bfd0718
   runtime:
     name: nodejs24.x
 modules:
@@ -12,7 +12,9 @@ modules:
     - key: ultrapals
       name: UltraPals
       icon: resource:agent-resources;icons/ultrapals.svg
-      description: A team of AI Pals (live web search, a real cloud browser, a Linux VM) that works your Jira items and checks its own quotes. Type /help in a comment or a chat.
+      description: A team of AI Pals (live web search, a real cloud browser, a Linux
+        VM) that works your Jira items and checks its own quotes. Type /help in
+        a comment or a chat.
       productContexts:
         - jira
       protocols:
