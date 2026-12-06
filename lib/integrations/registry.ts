@@ -1,7 +1,7 @@
 import { getEnv, type Env } from "@/lib/env";
 import type { AdapterResult } from "./types";
 
-export const CAPABILITY_IDS = ["studio", "channel3", "kernel", "elastic", "bryntum", "astropods", "zapier", "render", "groq", "openrouter", "nvidia", "tokenrouter", "bluesminds", "gemini", "tavily", "exa", "stripe", "square", "webfetch"] as const;
+export const CAPABILITY_IDS = ["studio", "channel3", "kernel", "elastic", "bryntum", "astropods", "zapier", "render", "groq", "openrouter", "nvidia", "tokenrouter", "bluesminds", "gemini", "tavily", "exa", "stripe", "square", "webfetch", "atlassian"] as const;
 export type CapabilityId = (typeof CAPABILITY_IDS)[number];
 
 interface Capability {
@@ -29,6 +29,7 @@ const CAPABILITIES: Record<CapabilityId, Capability> = {
   stripe: { on: (e) => e.CAP_STRIPE && !!e.STRIPE_SANDBOX_KEY?.startsWith("sk_test_"), note: "Stripe TEST-mode probes for SituationPal; a live key is refused; off = rows are NOT_MEASURABLE" },
   square: { on: (e) => e.CAP_SQUARE && !!e.SQUARE_SANDBOX_KEY, note: "Square SANDBOX probes (host is hard-coded to the sandbox); off = rows are NOT_MEASURABLE" },
   exa: { on: (e) => e.CAP_EXA && !!e.EXA_API_KEY, note: "semantic web search with highlights; off = Tavily only" },
+  atlassian: { on: (e) => e.CAP_ATLASSIAN && !!e.ATLASSIAN_APP_ID, note: "UltraPals as a Jira remote agent with slash commands (Forge, A2A); off = /api/atlassian/* answer 404" },
 };
 
 export function isOn(id: CapabilityId): boolean {

@@ -17,7 +17,10 @@ PAYPAL_CLIENT_SECRET=
 PAYPAL_ENV=sandbox       # the only accepted value
 APP_URL=                 # blank = http://localhost:3000
 ANTHROPIC_API_KEY=       # optional; blank = template explanations
+CAP_ATLASSIAN=           # 1 = the Jira agent (/api/atlassian/*) answers; needs ATLASSIAN_APP_ID
+ATLASSIAN_APP_ID=        # the Forge app id from atlassian/manifest.yml; an identifier, not a secret
 ```
+Jira's tokens (`x-forge-oauth-user`, `x-forge-oauth-system`) arrive with each request and are never stored, logged or put in an env file.
 Every key is validated in `lib/env.ts` (zod). Always read env through `getEnv()`, never `process.env.X` in app code.
 A bad env is a readable startup error, not a runtime `undefined`.
 

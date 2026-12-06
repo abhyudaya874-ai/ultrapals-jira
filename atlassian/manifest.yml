@@ -1,0 +1,83 @@
+# UltraPals for Jira: a Forge app with no code of its own. Jira talks to the UltraPals server (the remote below) over A2A;
+# all logic lives in lib/atlassian/** and app/api/atlassian/*. Setup: atlassian/README.md. How it works: docs/ATLASSIAN.md.
+# Patterned on Atlassian's own starter, atlassian-labs/explore-forge-remote-agent (apps/forge/manifest.yml).
+app:
+  # `forge register` replaces this with the real id. Put the same id in ATLASSIAN_APP_ID on the server.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+modules:
+  # See: https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent-connector
+  rovo:agentConnector:
+    - key: ultrapals
+      name: UltraPals
+      icon: resource:agent-resources;icons/ultrapals.svg
+      description: A team of AI Pals (live web search, a real cloud browser, a Linux VM) that works your Jira items and checks its own quotes. Type /help in a comment or a chat.
+      productContexts:
+        - jira
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: ultrapals-a2a
+            streaming: true
+  # Standing orders (/waitfor, /watch): every five minutes, per site, UltraPals checks the orders that are due.
+  scheduledTrigger:
+    - key: ultrapals-orders-tick
+      endpoint: ultrapals-tick
+      interval: fiveMinute
+  trigger:
+    - key: ultrapals-lifecycle-events
+      endpoint: ultrapals-lifecycle
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  # Standing orders live on the work item as the issue property `ultrapals-orders`; its `active` field is indexed so the tick can find
+  # them with the JQL issue.property[ultrapals-orders].active = 1
+  jira:entityProperty:
+    - key: ultrapals-orders-index
+      entityType: issue
+      propertyKey: ultrapals-orders
+      values:
+        - path: active
+          type: number
+          searchAlias: ultrapalsActive
+  endpoint:
+    - key: ultrapals-a2a
+      remote: ultrapals
+      route:
+        path: /api/atlassian/a2a
+      # Jira sends the invoking user's token (x-forge-oauth-user) on message and task requests: every read uses it, so UltraPals sees only
+      # what that person may see. The app's own token (x-forge-oauth-system) is used only to save standing orders and to act on them.
+      auth:
+        appSystemToken:
+          enabled: true
+        appUserToken:
+          enabled: true
+    - key: ultrapals-lifecycle
+      remote: ultrapals
+      route:
+        path: /api/atlassian/lifecycle
+    - key: ultrapals-tick
+      remote: ultrapals
+      route:
+        path: /api/atlassian/tick
+      auth:
+        appSystemToken:
+          enabled: true
+remotes:
+  - key: ultrapals
+    # the UltraPals server; to test against a quick tunnel, put its https address here and deploy to development
+    baseUrl: https://ultrapals-jira.onrender.com
+permissions:
+  scopes:
+    # read the work item, its comments and links, and search the project
+    - read:jira-work
+    # /share comments, and a confirmed standing order's comment, transition and stored state
+    - write:jira-work
+    # the x-forge-oauth-user and x-forge-oauth-system headers
+    - read:app-user-token
+    - read:app-system-token
+resources:
+  - key: agent-resources
+    path: resources

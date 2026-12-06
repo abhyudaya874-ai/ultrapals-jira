@@ -44,6 +44,7 @@ const Schema = z.object({
   PROCTOR_TOKEN: opt(), // when set, POST /api/proctor requires it in x-proctor-token
   CAP_STRIPE: flag,
   CAP_SQUARE: flag,
+  CAP_ATLASSIAN: flag, // 1 = UltraPals answers Jira as a remote agent (A2A over /api/atlassian/a2a); docs/ATLASSIAN.md
 
   // --- vendor credentials (all optional: a missing key means that capability is off) ---
   CHANNEL3_API_KEY: opt(),
@@ -76,6 +77,9 @@ const Schema = z.object({
   COINBASE_SANDBOX_KEY: opt(),
   PAYPAL_SANDBOX_BUYER_EMAIL: opt(), // scripted approval on the live browser; never sent to a model
   PAYPAL_SANDBOX_BUYER_PASSWORD: opt(),
+  // The Forge app id from atlassian/manifest.yml (ari:cloud:ecosystem::app/<uuid>, or the bare uuid). Jira's invocation tokens must be addressed to it.
+  // It is an identifier, not a secret. Blank = the Jira agent is off.
+  ATLASSIAN_APP_ID: opt(),
 });
 
 export type Env = z.infer<typeof Schema>;

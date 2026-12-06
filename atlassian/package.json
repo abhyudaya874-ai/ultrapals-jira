@@ -1,0 +1,14 @@
+{
+  "name": "ultrapals-jira",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UltraPals as a Jira remote agent: a Forge app with no code of its own (rovo:agentConnector). The server is the UltraPals app in the parent folder.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "lint": "forge lint",
+    "deploy:dev": "forge deploy --environment development",
+    "deploy:prod": "forge deploy --environment production",
+    "install:dev": "forge install --product jira --environment development",
+    "upgrade:dev": "forge install --upgrade --product jira --environment development"
+  }
+}
