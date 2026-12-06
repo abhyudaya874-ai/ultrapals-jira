@@ -46,7 +46,7 @@ modules:
           searchAlias: ultrapalsActive
   endpoint:
     - key: ultrapals-a2a
-      remote: ultrapals
+      remote: ultrapals-server
       route:
         path: /api/atlassian/a2a
       # Jira sends the invoking user's token (x-forge-oauth-user) on message and task requests: every read uses it, so UltraPals sees only
@@ -57,18 +57,18 @@ modules:
         appUserToken:
           enabled: true
     - key: ultrapals-lifecycle
-      remote: ultrapals
+      remote: ultrapals-server
       route:
         path: /api/atlassian/lifecycle
     - key: ultrapals-tick
-      remote: ultrapals
+      remote: ultrapals-server
       route:
         path: /api/atlassian/tick
       auth:
         appSystemToken:
           enabled: true
 remotes:
-  - key: ultrapals
+  - key: ultrapals-server
     # the UltraPals server; to test against a quick tunnel, put its https address here and deploy to development
     baseUrl: https://ultrapals-jira.onrender.com
 permissions:
